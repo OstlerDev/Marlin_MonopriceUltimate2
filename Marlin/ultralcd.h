@@ -255,6 +255,7 @@
   #define LCD_CLICKED false
 #endif
 
+#define LCD_MESSAGE(x)			lcd_setstatusPGM(x)		
 #define LCD_MESSAGEPGM(x)      lcd_setstatusPGM(PSTR(x))
 #define LCD_ALERTMESSAGEPGM(x) lcd_setalertstatusPGM(PSTR(x))
 

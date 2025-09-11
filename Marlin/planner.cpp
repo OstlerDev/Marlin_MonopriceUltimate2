@@ -1536,7 +1536,7 @@ float Planner::get_axis_position_mm(const AxisEnum axis) {
 /**
  * Block until all buffered steps are executed / cleaned
  */
-void Planner::synchronize() { while (has_blocks_queued() || cleaning_buffer_counter) idle(); }
+void Planner::synchronize() { wtvar_wait_emove = true;  while ((has_blocks_queued() || cleaning_buffer_counter) && wtvar_wait_emove) idle(); }
 
 #if ENABLED(UNREGISTERED_MOVE_SUPPORT)
   #define COUNT_MOVE count_it

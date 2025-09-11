@@ -282,7 +282,7 @@
     #ifdef LCD_WIDTH_OVERRIDE
       #define LCD_WIDTH LCD_WIDTH_OVERRIDE
     #else
-      #define LCD_WIDTH 22
+      #define LCD_WIDTH 21
     #endif
   #endif
   #ifndef LCD_HEIGHT

@@ -37,7 +37,7 @@
  */
 
 // Change EEPROM version if the structure changes
-#define EEPROM_VERSION "V55"
+#define EEPROM_VERSION "V56"
 #define EEPROM_OFFSET 100
 
 // Check the integrity of data offsets.
@@ -273,6 +273,14 @@ typedef struct SettingsDataStruct {
   float filament_change_unload_length[MAX_EXTRUDERS],   // M603 T U
         filament_change_load_length[MAX_EXTRUDERS];     // M603 T L
 
+  uint8_t wtvar_showWelcome;
+  uint8_t wtvar_gohome;
+  uint8_t wtvar_goDebugMenu;
+  uint8_t wtvar_language;
+  uint8_t wtvar_enablefilamentruncout;
+  uint8_t door_enable;
+  uint8_t wtvar_Z_MAX_POS;
+
 } SettingsData;
 
 #pragma pack(pop)
@@ -431,8 +439,8 @@ void MarlinSettings::postprocess() {
 
     eeprom_error = false;
 
-    EEPROM_WRITE(ver);     // invalidate data first
-    EEPROM_SKIP(working_crc); // Skip the checksum slot
+    EEPROM_WRITE(ver);     // invalidate data first			
+    EEPROM_SKIP(working_crc); // Skip the checksum slot			
 
     working_crc = 0; // clear before first "real data"
 
@@ -966,6 +974,27 @@ void MarlinSettings::postprocess() {
       for (uint8_t q = MAX_EXTRUDERS * 2; q--;) EEPROM_WRITE(dummy);
     #endif
 
+	  // save go home var
+	  EEPROM_WRITE(wtvar_gohome);
+
+	  // save show welcome
+	  EEPROM_WRITE(wtvar_showWelcome);
+
+	  // save show debug menu
+	  EEPROM_WRITE(wtvar_goDebugMenu);
+
+	  // save language setting
+	  EEPROM_WRITE(wtvar_language);
+
+	  // save filament runout enable
+	  EEPROM_WRITE(wtvar_enablefilamentruncout);
+
+	  // save door enable
+	  EEPROM_WRITE(door_enable);
+
+	  // save z max pos
+	  EEPROM_WRITE(wtvar_Z_MAX_POS);
+
     //
     // Validate CRC and Data Size
     //
@@ -998,8 +1027,10 @@ void MarlinSettings::postprocess() {
         store_mesh(ubl.storage_slot);
     #endif
 
+
+
     return !eeprom_error;
-  }
+  }	// end of save()
 
   /**
    * M501 - Retrieve Configuration
@@ -1576,6 +1607,40 @@ void MarlinSettings::postprocess() {
         for (uint8_t q = MAX_EXTRUDERS * 2; q--;) EEPROM_READ(dummy);
       #endif
 
+
+	// load go home var
+	EEPROM_READ(wtvar_gohome);
+	if (wtvar_gohome != 1)
+		wtvar_gohome = 0;
+
+	// load show welcome var
+	EEPROM_READ(wtvar_showWelcome);
+	if (wtvar_showWelcome != 0)
+		wtvar_showWelcome = 1;
+
+	EEPROM_READ(wtvar_goDebugMenu);
+	if (wtvar_goDebugMenu != 1)
+		wtvar_goDebugMenu = 0;
+
+	EEPROM_READ(wtvar_language);
+	if (wtvar_language > 15)
+		wtvar_language = 0;
+
+	EEPROM_READ(wtvar_enablefilamentruncout);
+	if (wtvar_enablefilamentruncout != 0)
+		wtvar_enablefilamentruncout = 1;
+
+	EEPROM_READ(door_enable);
+	if (door_enable != 0)
+		door_enable = 1;
+
+	EEPROM_READ(wtvar_Z_MAX_POS);
+	if (wtvar_Z_MAX_POS > 170)
+		wtvar_Z_MAX_POS = 170;
+	else if (wtvar_Z_MAX_POS < 165)
+		wtvar_Z_MAX_POS = 165;
+
+
       eeprom_error = size_error(eeprom_index - (EEPROM_OFFSET));
       if (eeprom_error) {
         SERIAL_ECHO_START();
@@ -1647,8 +1712,9 @@ void MarlinSettings::postprocess() {
       if (!validating) report();
     #endif
 
+
     return !eeprom_error;
-  }
+  }  // end of _load()
 
   bool MarlinSettings::validate() {
     validating = true;
@@ -1833,9 +1899,6 @@ void MarlinSettings::reset() {
     reset_bed_level();
   #endif
 
-  #if HAS_BED_PROBE
-    zprobe_zoffset = Z_PROBE_OFFSET_FROM_EXTRUDER;
-  #endif
 
   #if ENABLED(DELTA)
     const float adj[ABC] = DELTA_ENDSTOP_ADJ,
@@ -1981,13 +2044,20 @@ void MarlinSettings::reset() {
     }
   #endif
 
+	wtvar_gohome = 0;
+	wtvar_showWelcome = 1;
+	wtvar_goDebugMenu = 0;
+	wtvar_enablefilamentruncout = 0;
+	door_enable = 0;
+	//wtvar_Z_MAX_POS = 170;
+
   postprocess();
 
   #if ENABLED(EEPROM_CHITCHAT)
     SERIAL_ECHO_START();
     SERIAL_ECHOLNPGM("Hardcoded Default Settings Loaded");
   #endif
-}
+}	// end of reset()
 
 #if DISABLED(DISABLE_M503)
 
