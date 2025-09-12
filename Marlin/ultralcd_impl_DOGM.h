@@ -381,9 +381,8 @@ static void lcd_implementation_init() {
     u8g.begin();
   #endif
 
-  #if DISABLED(MINIPANEL) // setContrast not working for Mini Panel
-    u8g.setContrast(lcd_contrast);
-  #endif
+  // Always apply saved/runtime contrast on init so the display doesn't remain dim until menu interaction
+  u8g.setContrast(lcd_contrast);
 
   #if ENABLED(LCD_SCREEN_ROT_90)
     u8g.setRot90();   // Rotate screen by 90°

@@ -139,7 +139,10 @@
 #if ENABLED(MAKRPANEL) || ENABLED(MINIPANEL)
   #define DOGLCD
   #define ULTIPANEL
-  #define DEFAULT_LCD_CONTRAST 17
+  #define U8GLIB_ST7565_64128N
+  #define LCD_CONTRAST_MIN 0
+  #define LCD_CONTRAST_MAX 254
+  #define DEFAULT_LCD_CONTRAST 175
 #endif
 
 #if ENABLED(ULTI_CONTROLLER)
@@ -282,7 +285,7 @@
     #ifdef LCD_WIDTH_OVERRIDE
       #define LCD_WIDTH LCD_WIDTH_OVERRIDE
     #else
-      #define LCD_WIDTH 21
+      #define LCD_WIDTH 22
     #endif
   #endif
   #ifndef LCD_HEIGHT
@@ -356,6 +359,7 @@
    || ENABLED(VIKI2) \
    || ENABLED(miniVIKI) \
    || ENABLED(ELB_FULL_GRAPHIC_CONTROLLER) \
+   || ENABLED(MINIPANEL) \
   )
 
   #if HAS_LCD_CONTRAST

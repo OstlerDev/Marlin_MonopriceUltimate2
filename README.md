@@ -13,6 +13,8 @@ Monoprice Ultimate2 firmware base on <a href="https://github.com/MarlinFirmware/
 * Only kept machine settings, tossed out all the manufacturer bullshit.
 * Enabled Z_SAFE_HOMING
 
+If you run into issues with disconnects after flashing, clear your EEPROM (`M502` then `M500`) so saved defaults don’t fight the new versions config.
+
 ### V 2.2.8 (Marlin 1.1.9)
 * Ultimate2 V2 factory firmware
 * Integration of Chinese, Japanese, English, French, German, Spanish and Italian languages, online dynamic switching.

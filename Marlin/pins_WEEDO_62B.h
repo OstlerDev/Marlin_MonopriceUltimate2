@@ -73,7 +73,6 @@
 #define DOGLCD_A0  27
 #define DOGLCD_CS  29
 #define LCD_RESET_PIN  25
-#define LCD_CONTRAST 50
 
 // Encoder
 #define BTN_EN1 33
