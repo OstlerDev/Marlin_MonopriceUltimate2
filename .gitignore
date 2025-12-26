@@ -126,7 +126,6 @@ lib/readme.txt
 *.vcxproj
 *.vcxproj.user
 *.vcxproj.filters
-Release/
 Debug/
 __vm/
 .vs/
